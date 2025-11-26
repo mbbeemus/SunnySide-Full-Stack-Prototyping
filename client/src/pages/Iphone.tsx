@@ -54,11 +54,13 @@ export const Iphone = (): JSX.Element => {
 
       {/* Bottom sticky buttons */}
       <div className="fixed bottom-0 left-0 right-0 bg-white w-full min-w-[393px] px-[20px] py-[15px] flex gap-[15px]">
-        <button className="flex-1 bg-[#B16019] hover:bg-[#9a5316] transition-colors rounded-[15px] py-[12px] cursor-pointer border-0">
-          <span className="[font-family:'Hanken_Grotesk',Helvetica] font-light text-white text-[16px] tracking-[0]">
-            Scan QR Code
-          </span>
-        </button>
+        <Link href="/scan" className="flex-1">
+          <button className="w-full bg-[#B16019] hover:bg-[#9a5316] transition-colors rounded-[15px] py-[12px] cursor-pointer border-0">
+            <span className="[font-family:'Hanken_Grotesk',Helvetica] font-light text-white text-[16px] tracking-[0]">
+              Scan QR Code
+            </span>
+          </button>
+        </Link>
         <button className="flex-1 bg-[#99AAB1] hover:bg-[#7a8a92] transition-colors rounded-[15px] py-[12px] cursor-pointer border-0">
           <span className="[font-family:'Hanken_Grotesk',Helvetica] font-light text-white text-[16px] tracking-[0]">
             Log Plants

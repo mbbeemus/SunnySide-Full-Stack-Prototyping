@@ -10,6 +10,7 @@ import { AtlasCedarCarousel } from "@/pages/AtlasCedarCarousel";
 import { AtlasCedarDetail } from "@/pages/AtlasCedarDetail";
 import { PlantDetail } from "@/pages/PlantDetail";
 import { PlantDetailInfo } from "@/pages/PlantDetailInfo";
+import { ScanQRCode } from "@/pages/ScanQRCode";
 
 function Router() {
   return (
@@ -20,6 +21,7 @@ function Router() {
       <Route path="/atlas-cedar" component={AtlasCedarDetail} />
       <Route path="/plant/:slug" component={PlantDetail} />
       <Route path="/plant/:slug/details" component={PlantDetailInfo} />
+      <Route path="/scan" component={ScanQRCode} />
       {/* Fallback to 404 */}
       <Route component={NotFound} />
     </Switch>
