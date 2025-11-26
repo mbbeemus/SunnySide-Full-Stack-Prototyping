@@ -30,6 +30,7 @@ export const PlantDetailInfo = (): JSX.Element => {
   const plant = getPlantBySlug(slug);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [voicesLoaded, setVoicesLoaded] = useState(false);
+  const [volume, setVolume] = useState(1);
 
   useEffect(() => {
     const loadVoices = () => {
@@ -66,7 +67,7 @@ export const PlantDetailInfo = (): JSX.Element => {
     
     utterance.rate = 1.0;
     utterance.pitch = 1.0;
-    utterance.volume = 1.0;
+    utterance.volume = volume;
     
     utterance.onend = () => {
       setIsSpeaking(false);
@@ -78,7 +79,7 @@ export const PlantDetailInfo = (): JSX.Element => {
 
     window.speechSynthesis.speak(utterance);
     setIsSpeaking(true);
-  }, [plant, isSpeaking]);
+  }, [plant, isSpeaking, volume]);
 
   if (!plant) {
     return (
@@ -137,22 +138,37 @@ export const PlantDetailInfo = (): JSX.Element => {
         <span className="italic">{plant.scientificName}</span>
       </h1>
 
-      {/* Volume/Audio button */}
-      <button 
-        onClick={handleSpeak}
-        className={`absolute left-[342px] top-[199px] size-[40px] z-10 cursor-pointer bg-transparent border-0 transition-all ${isSpeaking ? "animate-pulse" : ""}`}
-        aria-label={isSpeaking ? "Stop reading" : "Read aloud"}
-      >
-        {isSpeaking ? (
-          <svg className="w-full h-full text-[#b16019]" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M6 6h12v12H6z"/>
-          </svg>
-        ) : (
-          <svg className="w-full h-full text-[#1D1B20]" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-          </svg>
-        )}
-      </button>
+      {/* Volume/Audio button and controls */}
+      <div className="absolute left-[300px] top-[190px] z-10 flex flex-col gap-[8px] items-center">
+        <button 
+          onClick={handleSpeak}
+          className={`size-[40px] cursor-pointer bg-transparent border-0 transition-all ${isSpeaking ? "animate-pulse" : ""}`}
+          aria-label={isSpeaking ? "Stop reading" : "Read aloud"}
+        >
+          {isSpeaking ? (
+            <svg className="w-full h-full text-[#b16019]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 6h12v12H6z"/>
+            </svg>
+          ) : (
+            <svg className="w-full h-full text-[#1D1B20]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+            </svg>
+          )}
+        </button>
+        <input 
+          type="range" 
+          min="0" 
+          max="1" 
+          step="0.1" 
+          value={volume}
+          onChange={(e) => setVolume(parseFloat(e.target.value))}
+          className="w-[30px] h-[4px] accent-[#b16019] cursor-pointer"
+          aria-label="Volume control"
+        />
+        <span className="text-[11px] [font-family:'Hanken_Grotesk',Helvetica] text-[#666] font-light">
+          {Math.round(volume * 100)}%
+        </span>
+      </div>
 
       {/* Description text */}
       <div className="absolute [font-family:'Hanken_Grotesk',Helvetica] font-light leading-normal left-[20px] text-[15px] text-black top-[360px] w-[354px] z-10 overflow-y-auto" style={{ maxHeight: "410px" }}>
