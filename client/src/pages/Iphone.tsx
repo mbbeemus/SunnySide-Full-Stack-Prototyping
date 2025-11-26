@@ -16,7 +16,7 @@ export const Iphone = (): JSX.Element => {
         </p>
       </header>
 
-      <main className="flex flex-col px-[27px] mt-[126px]">
+      <main className="flex flex-col px-[27px] mt-[30px]">
         {plants.map((plant, index) => (
           <React.Fragment key={plant.id}>
             <Link href={`/plant/${plant.slug}`}>
