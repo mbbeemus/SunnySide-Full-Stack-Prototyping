@@ -29,7 +29,7 @@ export const plants: Plant[] = [
     scientificName: "Fagus grandiflora",
     badge: "Native",
     description:
-      "American beech (Fagus grandiflora) is a large native deciduous tree found throughout the eastern United States. Known for its smooth, gray bark and distinctive triangular nuts, the beech provides valuable food and shelter for wildlife. In fall, its foliage turns a beautiful copper-gold color, making it a striking addition to any landscape.",
+      "The American beech is a native tree recognized for its smooth gray bark, oval 2–6-inch leaves with fine incurving teeth, and distinctive prickly four-part burs that contain shiny triangular seeds. Its stately presence and dense canopy make it a common feature in eastern forests.\n\nBeech wood is highly versatile and historically used for furniture, flooring, veneer, tools, wedges, and charcoal. Its bark, unfortunately, is often carved with initials and messages due to its smoothness. Beyond its beauty, the tree has also contributed to medicinal creosote derivatives used historically for various treatments.",
   },
   {
     id: 3,
