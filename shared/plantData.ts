@@ -14,7 +14,7 @@ export const plants: Plant[] = [
   {
     id: 1,
     slug: "atlas-cedar",
-    image: "/figmaAssets/rectangle-62.png",
+    image: "/figmaAssets/atlas-cedar.jpg",
     commonName: "Atlas Cedar",
     scientificName: "Cedrus atlantica",
     badge: "Non-Native Ornamental",
@@ -24,7 +24,7 @@ export const plants: Plant[] = [
   {
     id: 2,
     slug: "beech",
-    image: "/figmaAssets/rectangle-63.png",
+    image: "/figmaAssets/beech.jpg",
     commonName: "Beech",
     scientificName: "Fagus grandiflora",
     badge: "Native",
@@ -34,7 +34,7 @@ export const plants: Plant[] = [
   {
     id: 3,
     slug: "blackjack-oak",
-    image: "/figmaAssets/rectangle-64.png",
+    image: "/figmaAssets/blackjack-oak.jpg",
     commonName: "Blackjack Oak",
     scientificName: "Quercus marilandica Muench",
     badge: "Native",
@@ -44,7 +44,7 @@ export const plants: Plant[] = [
   {
     id: 4,
     slug: "black-locust",
-    image: "/figmaAssets/rectangle-65.png",
+    image: "/figmaAssets/black-locust.webp",
     commonName: "Black Locust",
     scientificName: "Robinia pseudoacacia",
     badge: "Native",
@@ -54,7 +54,7 @@ export const plants: Plant[] = [
   {
     id: 5,
     slug: "black-oak",
-    image: "/figmaAssets/rectangle-66.png",
+    image: "/figmaAssets/black-oak.jpg",
     commonName: "Black Oak",
     scientificName: "Quercus velutina L.",
     badge: "Native",
@@ -64,7 +64,7 @@ export const plants: Plant[] = [
   {
     id: 6,
     slug: "bloodroot",
-    image: "/figmaAssets/rectangle-67.png",
+    image: "/figmaAssets/bloodroot.jpg",
     commonName: "Bloodroot",
     scientificName: "Sanguinaria canadensis",
     badge: "Non-Native Ornamental",
