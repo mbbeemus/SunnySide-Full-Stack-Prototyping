@@ -155,7 +155,7 @@ export const PlantDetailInfo = (): JSX.Element => {
       </button>
 
       {/* Description text */}
-      <div className="absolute [font-family:'Hanken_Grotesk',Helvetica] font-light leading-normal left-[20px] text-[15px] text-black top-[360px] w-[354px] z-10 overflow-y-auto" style={{ maxHeight: "320px" }}>
+      <div className="absolute [font-family:'Hanken_Grotesk',Helvetica] font-light leading-normal left-[20px] text-[15px] text-black top-[360px] w-[354px] z-10 overflow-y-auto" style={{ maxHeight: "410px" }}>
         {plant.description.split("\n\n").map((paragraph, index) => (
           <p key={index} className="mb-4">
             {paragraph}
