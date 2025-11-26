@@ -50,21 +50,9 @@ export const PlantDetailInfo = (): JSX.Element => {
     };
   }, []);
 
-  // Update volume in real-time when slider changes during playback
-  useEffect(() => {
-    if (isSpeaking && utteranceRef.current) {
-      utteranceRef.current.volume = volume;
-    }
-  }, [volume, isSpeaking]);
-
-  const handleSpeak = useCallback(() => {
+  // Function to start speaking with current volume
+  const startSpeaking = useCallback((newVolume: number) => {
     if (!plant) return;
-
-    if (isSpeaking) {
-      window.speechSynthesis.cancel();
-      setIsSpeaking(false);
-      return;
-    }
 
     const textToRead = `${plant.commonName}. ${plant.scientificName}. ${plant.description.replace(/\n\n/g, " ")}`;
     const utterance = new SpeechSynthesisUtterance(textToRead);
@@ -76,7 +64,7 @@ export const PlantDetailInfo = (): JSX.Element => {
     
     utterance.rate = 1.0;
     utterance.pitch = 1.0;
-    utterance.volume = volume;
+    utterance.volume = newVolume;
     
     utterance.onend = () => {
       setIsSpeaking(false);
@@ -89,8 +77,34 @@ export const PlantDetailInfo = (): JSX.Element => {
     utteranceRef.current = utterance;
     window.speechSynthesis.speak(utterance);
     setIsSpeaking(true);
+  }, [plant]);
+
+  // Handle volume change - restart speech with new volume for real-time adjustment
+  const handleVolumeChange = useCallback((newVolume: number) => {
+    setVolume(newVolume);
+    
+    // If currently speaking, restart with new volume so user hears the change
+    if (isSpeaking) {
+      window.speechSynthesis.cancel();
+      // Small delay to ensure cancel completes before restarting
+      setTimeout(() => {
+        startSpeaking(newVolume);
+      }, 50);
+    }
+  }, [isSpeaking, startSpeaking]);
+
+  const handleSpeak = useCallback(() => {
+    if (!plant) return;
+
+    if (isSpeaking) {
+      window.speechSynthesis.cancel();
+      setIsSpeaking(false);
+      return;
+    }
+
+    startSpeaking(volume);
     setShowVolumePanel(true);
-  }, [plant, isSpeaking, volume]);
+  }, [plant, isSpeaking, volume, startSpeaking]);
 
   if (!plant) {
     return (
@@ -190,7 +204,7 @@ export const PlantDetailInfo = (): JSX.Element => {
               max="1" 
               step="0.1" 
               value={volume}
-              onChange={(e) => setVolume(parseFloat(e.target.value))}
+              onChange={(e) => handleVolumeChange(parseFloat(e.target.value))}
               className="w-full h-[8px] accent-[#b16019] cursor-pointer"
               aria-label="Volume control"
             />
