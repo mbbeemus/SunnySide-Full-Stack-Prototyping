@@ -265,24 +265,25 @@ export const LogPlants = (): JSX.Element => {
         ) : (
           <div className="flex flex-col gap-[15px]">
             {logs.map((log) => (
-              <div 
-                key={log.id} 
-                className="flex gap-[15px] p-[15px] bg-[#f9f9f9] rounded-[15px]"
-              >
-                <img 
-                  src={log.image} 
-                  alt="Plant" 
-                  className="w-[80px] h-[80px] object-cover rounded-[10px] flex-shrink-0"
-                />
-                <div className="flex-1 min-w-0">
-                  <p className="[font-family:'Hanken_Grotesk',Helvetica] font-normal text-black text-[14px] mb-[8px] line-clamp-2">
-                    {log.description}
-                  </p>
-                  <p className="[font-family:'Hanken_Grotesk',Helvetica] font-light text-[#666] text-[12px]">
-                    {log.dateTime}
-                  </p>
+              <Link key={log.id} href={`/log/${log.id}`}>
+                <div 
+                  className="flex gap-[15px] p-[15px] bg-[#f9f9f9] rounded-[15px] cursor-pointer hover:bg-[#f0f0f0] transition-colors"
+                >
+                  <img 
+                    src={log.image} 
+                    alt="Plant" 
+                    className="w-[80px] h-[80px] object-cover rounded-[10px] flex-shrink-0"
+                  />
+                  <div className="flex-1 min-w-0">
+                    <p className="[font-family:'Hanken_Grotesk',Helvetica] font-normal text-black text-[14px] mb-[8px] line-clamp-2">
+                      {log.description}
+                    </p>
+                    <p className="[font-family:'Hanken_Grotesk',Helvetica] font-light text-[#666] text-[12px]">
+                      {log.dateTime}
+                    </p>
+                  </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         )}

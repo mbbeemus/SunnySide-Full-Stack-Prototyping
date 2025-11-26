@@ -12,6 +12,7 @@ import { PlantDetail } from "@/pages/PlantDetail";
 import { PlantDetailInfo } from "@/pages/PlantDetailInfo";
 import { ScanQRCode } from "@/pages/ScanQRCode";
 import { LogPlants } from "@/pages/LogPlants";
+import { LogDetail } from "@/pages/LogDetail";
 
 function Router() {
   return (
@@ -24,6 +25,7 @@ function Router() {
       <Route path="/plant/:slug/details" component={PlantDetailInfo} />
       <Route path="/scan" component={ScanQRCode} />
       <Route path="/log" component={LogPlants} />
+      <Route path="/log/:id" component={LogDetail} />
       {/* Fallback to 404 */}
       <Route component={NotFound} />
     </Switch>
