@@ -45,27 +45,23 @@ export const PlantDetail = (): JSX.Element => {
 
       {/* Back button with circle background */}
       <Link href="/">
-        <div className="absolute left-[26px] size-[41px] top-[22px] cursor-pointer z-20">
+        <button className="absolute left-[26px] size-[41px] top-[22px] cursor-pointer z-20 bg-transparent border-0 flex items-center justify-center">
           <img
             alt="Back button background"
-            className="block max-w-none size-full"
+            className="block max-w-none size-full absolute"
             src="/figmaAssets/back-circle.png"
           />
-          <div className="absolute left-[7px] top-[8px] size-[27px]">
-            <img
-              alt="Back arrow"
-              className="block max-w-none size-full transform rotate-180 scale-y-[-1]"
-              src="/figmaAssets/arrow-icon.svg"
-            />
-          </div>
-        </div>
+          <svg className="w-[12px] h-[12px] relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <polyline points="15 19 8 12 15 5"></polyline>
+          </svg>
+        </button>
       </Link>
 
       {/* White rounded bottom section */}
       <div className="absolute bg-white h-[20px] left-0 rounded-t-[25px] top-[852px] w-[393px]" />
 
       {/* Title */}
-      <h1 className="absolute [font-family:'Hanken_Grotesk',Helvetica] font-extrabold h-[81px] leading-normal left-[18px] text-[40px] text-white top-[613px] w-[336px] whitespace-pre-wrap z-10 drop-shadow-lg">
+      <h1 className="absolute [font-family:'Hanken_Grotesk',Helvetica] font-extrabold leading-normal left-[18px] text-[40px] text-white top-[560px] w-[336px] z-10 drop-shadow-lg">
         <span>{plant.commonName.toUpperCase()}- </span>
         <span className="italic">{plant.scientificName}</span>
       </h1>
@@ -97,26 +93,22 @@ export const PlantDetail = (): JSX.Element => {
       {/* Right arrow navigation */}
       {nextPlant && (
         <Link href={`/plant/${nextPlant.slug}`}>
-          <div className="absolute left-[326px] top-[352px] size-[74px] cursor-pointer flex items-center justify-center z-10">
-            <img
-              alt="Next"
-              className="block max-w-none size-[74px] rotate-90"
-              src="/figmaAssets/keyboard-arrow.png"
-            />
-          </div>
+          <button className="absolute left-[326px] top-[352px] size-[74px] cursor-pointer flex items-center justify-center z-10 bg-transparent border-0 rounded-full hover:bg-white/20 transition-colors">
+            <svg className="w-10 h-10 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
         </Link>
       )}
 
       {/* Left arrow navigation */}
       {prevPlant && (
         <Link href={`/plant/${prevPlant.slug}`}>
-          <div className="absolute left-[2px] top-[352px] size-[74px] cursor-pointer flex items-center justify-center z-10">
-            <img
-              alt="Previous"
-              className="block max-w-none size-[74px] rotate-90 scale-y-[-1]"
-              src="/figmaAssets/keyboard-arrow.png"
-            />
-          </div>
+          <button className="absolute left-[2px] top-[352px] size-[74px] cursor-pointer flex items-center justify-center z-10 bg-transparent border-0 rounded-full hover:bg-white/20 transition-colors">
+            <svg className="w-10 h-10 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
         </Link>
       )}
     </div>
