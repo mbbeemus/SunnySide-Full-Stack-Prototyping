@@ -1,20 +1,53 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Link, useParams } from "wouter";
 import { getPlantBySlug } from "../../../shared/plantData";
+
+const getBestVoice = (): SpeechSynthesisVoice | null => {
+  const voices = window.speechSynthesis.getVoices();
+  
+  const naturalVoice = voices.find(v => 
+    v.lang.startsWith('en') && 
+    !v.localService &&
+    (v.name.includes('Natural') || v.name.includes('Neural') || v.name.includes('Premium'))
+  );
+  if (naturalVoice) return naturalVoice;
+  
+  const onlineVoice = voices.find(v => v.lang.startsWith('en') && !v.localService);
+  if (onlineVoice) return onlineVoice;
+  
+  const defaultVoice = voices.find(v => v.lang.startsWith('en') && v.default);
+  if (defaultVoice) return defaultVoice;
+  
+  const anyEnglish = voices.find(v => v.lang.startsWith('en'));
+  if (anyEnglish) return anyEnglish;
+  
+  return voices[0] || null;
+};
 
 export const PlantDetailInfo = (): JSX.Element => {
   const params = useParams();
   const slug = params.slug as string;
   const plant = getPlantBySlug(slug);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [voicesLoaded, setVoicesLoaded] = useState(false);
 
   useEffect(() => {
+    const loadVoices = () => {
+      const voices = window.speechSynthesis.getVoices();
+      if (voices.length > 0) {
+        setVoicesLoaded(true);
+      }
+    };
+
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+
     return () => {
       window.speechSynthesis.cancel();
     };
   }, []);
 
-  const handleSpeak = () => {
+  const handleSpeak = useCallback(() => {
     if (!plant) return;
 
     if (isSpeaking) {
@@ -25,8 +58,15 @@ export const PlantDetailInfo = (): JSX.Element => {
 
     const textToRead = `${plant.commonName}. ${plant.scientificName}. ${plant.description.replace(/\n\n/g, " ")}`;
     const utterance = new SpeechSynthesisUtterance(textToRead);
-    utterance.rate = 0.9;
-    utterance.pitch = 1;
+    
+    const bestVoice = getBestVoice();
+    if (bestVoice) {
+      utterance.voice = bestVoice;
+    }
+    
+    utterance.rate = 1.0;
+    utterance.pitch = 1.0;
+    utterance.volume = 1.0;
     
     utterance.onend = () => {
       setIsSpeaking(false);
@@ -38,7 +78,7 @@ export const PlantDetailInfo = (): JSX.Element => {
 
     window.speechSynthesis.speak(utterance);
     setIsSpeaking(true);
-  };
+  }, [plant, isSpeaking]);
 
   if (!plant) {
     return (
@@ -81,20 +121,11 @@ export const PlantDetailInfo = (): JSX.Element => {
 
       {/* Back button with circle background */}
       <Link href={`/plant/${plant.slug}`}>
-        <div className="absolute left-[26px] size-[41px] top-[22px] cursor-pointer z-20">
-          <img
-            alt="Back button background"
-            className="block max-w-none size-full"
-            src="/figmaAssets/back-circle.png"
-          />
-          <div className="absolute left-[7px] top-[8px] size-[27px]">
-            <img
-              alt="Back arrow"
-              className="block max-w-none size-full transform rotate-180 scale-y-[-1]"
-              src="/figmaAssets/arrow-icon.svg"
-            />
-          </div>
-        </div>
+        <button className="absolute left-[26px] size-[41px] top-[22px] cursor-pointer z-20 bg-white/90 border-0 rounded-full flex items-center justify-center hover:bg-white transition-colors shadow-md">
+          <svg className="w-[14px] h-[14px] text-[#1E1E1E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <polyline points="15 19 8 12 15 5"></polyline>
+          </svg>
+        </button>
       </Link>
 
       {/* White rounded content section */}

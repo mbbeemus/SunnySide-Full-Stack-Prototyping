@@ -45,13 +45,8 @@ export const PlantDetail = (): JSX.Element => {
 
       {/* Back button with circle background */}
       <Link href="/">
-        <button className="absolute left-[26px] size-[41px] top-[22px] cursor-pointer z-20 bg-transparent border-0 flex items-center justify-center">
-          <img
-            alt="Back button background"
-            className="block max-w-none size-full absolute"
-            src="/figmaAssets/back-circle.png"
-          />
-          <svg className="w-[12px] h-[12px] relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <button className="absolute left-[26px] size-[41px] top-[22px] cursor-pointer z-20 bg-white/90 border-0 rounded-full flex items-center justify-center hover:bg-white transition-colors shadow-md">
+          <svg className="w-[14px] h-[14px] text-[#1E1E1E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <polyline points="15 19 8 12 15 5"></polyline>
           </svg>
         </button>
