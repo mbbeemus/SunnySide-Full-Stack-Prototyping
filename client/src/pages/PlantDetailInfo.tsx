@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { Link, useParams } from "wouter";
 import { getPlantBySlug } from "../../../shared/plantData";
 
@@ -32,6 +32,7 @@ export const PlantDetailInfo = (): JSX.Element => {
   const [voicesLoaded, setVoicesLoaded] = useState(false);
   const [volume, setVolume] = useState(1);
   const [showVolumePanel, setShowVolumePanel] = useState(false);
+  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
   useEffect(() => {
     const loadVoices = () => {
@@ -48,6 +49,13 @@ export const PlantDetailInfo = (): JSX.Element => {
       window.speechSynthesis.cancel();
     };
   }, []);
+
+  // Update volume in real-time when slider changes during playback
+  useEffect(() => {
+    if (isSpeaking && utteranceRef.current) {
+      utteranceRef.current.volume = volume;
+    }
+  }, [volume, isSpeaking]);
 
   const handleSpeak = useCallback(() => {
     if (!plant) return;
@@ -78,6 +86,7 @@ export const PlantDetailInfo = (): JSX.Element => {
       setIsSpeaking(false);
     };
 
+    utteranceRef.current = utterance;
     window.speechSynthesis.speak(utterance);
     setIsSpeaking(true);
     setShowVolumePanel(true);
