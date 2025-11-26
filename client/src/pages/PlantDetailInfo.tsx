@@ -31,6 +31,7 @@ export const PlantDetailInfo = (): JSX.Element => {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [voicesLoaded, setVoicesLoaded] = useState(false);
   const [volume, setVolume] = useState(1);
+  const [showVolumePanel, setShowVolumePanel] = useState(false);
 
   useEffect(() => {
     const loadVoices = () => {
@@ -79,6 +80,7 @@ export const PlantDetailInfo = (): JSX.Element => {
 
     window.speechSynthesis.speak(utterance);
     setIsSpeaking(true);
+    setShowVolumePanel(true);
   }, [plant, isSpeaking, volume]);
 
   if (!plant) {
@@ -155,9 +157,20 @@ export const PlantDetailInfo = (): JSX.Element => {
         )}
       </button>
 
+      {/* Volume control panel backdrop - appears when audio is playing */}
+      {isSpeaking && showVolumePanel && (
+        <div 
+          className="absolute inset-0 bg-black/40 z-10 cursor-pointer"
+          onClick={() => setShowVolumePanel(false)}
+        />
+      )}
+
       {/* Volume control panel - appears when audio is playing */}
-      {isSpeaking && (
-        <div className="absolute left-[20px] right-[20px] top-[280px] z-10 bg-white border-2 border-[#b16019] rounded-[20px] p-[25px] shadow-lg">
+      {isSpeaking && showVolumePanel && (
+        <div 
+          className="absolute left-[20px] right-[20px] top-[280px] z-20 bg-white border-2 border-[#b16019] rounded-[20px] p-[25px] shadow-lg"
+          onClick={(e) => e.stopPropagation()}
+        >
           <h3 className="[font-family:'Hanken_Grotesk',Helvetica] font-semibold text-black text-[18px] mb-[20px] text-center">
             Volume Control
           </h3>
