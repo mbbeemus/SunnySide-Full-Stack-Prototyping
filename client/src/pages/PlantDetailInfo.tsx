@@ -100,9 +100,9 @@ export const PlantDetailInfo = (): JSX.Element => {
   }
 
   return (
-    <div className="bg-white relative w-full min-w-[393px] h-[872px] overflow-hidden">
+    <div className="bg-white relative w-full h-[872px] overflow-hidden">
       {/* Background image */}
-      <div className="absolute h-[562px] left-0 top-0 w-[393px]">
+      <div className="absolute h-[562px] left-0 top-0 w-full">
         <img
           alt=""
           className="absolute inset-0 max-w-none object-center object-cover pointer-events-none size-full"
@@ -129,7 +129,7 @@ export const PlantDetailInfo = (): JSX.Element => {
       </Link>
 
       {/* White rounded content section */}
-      <div className="absolute bg-white h-[683px] left-0 rounded-t-[25px] top-[189px] w-[393px]" />
+      <div className="absolute bg-white h-[683px] left-0 rounded-t-[25px] top-[189px] w-full" />
 
       {/* Title */}
       <h1 className="absolute [font-family:'Hanken_Grotesk',Helvetica] font-extrabold leading-normal left-[26px] text-[40px] text-[#7a3628] top-[227px] w-[336px] z-10" style={{ maxHeight: "120px", overflow: "hidden" }}>
