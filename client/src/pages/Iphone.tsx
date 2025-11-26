@@ -61,11 +61,13 @@ export const Iphone = (): JSX.Element => {
             </span>
           </button>
         </Link>
-        <button className="flex-1 bg-[#99AAB1] hover:bg-[#7a8a92] transition-colors rounded-[15px] py-[12px] cursor-pointer border-0">
-          <span className="[font-family:'Hanken_Grotesk',Helvetica] font-light text-white text-[16px] tracking-[0]">
-            Log Plants
-          </span>
-        </button>
+        <Link href="/log" className="flex-1">
+          <button className="w-full bg-[#99AAB1] hover:bg-[#7a8a92] transition-colors rounded-[15px] py-[12px] cursor-pointer border-0">
+            <span className="[font-family:'Hanken_Grotesk',Helvetica] font-light text-white text-[16px] tracking-[0]">
+              Log Plants
+            </span>
+          </button>
+        </Link>
       </div>
     </div>
   );
