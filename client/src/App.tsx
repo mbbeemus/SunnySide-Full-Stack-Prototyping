@@ -9,6 +9,7 @@ import { Iphone } from "@/pages/Iphone";
 import { AtlasCedarCarousel } from "@/pages/AtlasCedarCarousel";
 import { AtlasCedarDetail } from "@/pages/AtlasCedarDetail";
 import { PlantDetail } from "@/pages/PlantDetail";
+import { PlantDetailInfo } from "@/pages/PlantDetailInfo";
 
 function Router() {
   return (
@@ -18,6 +19,7 @@ function Router() {
       <Route path="/carousel" component={AtlasCedarCarousel} />
       <Route path="/atlas-cedar" component={AtlasCedarDetail} />
       <Route path="/plant/:slug" component={PlantDetail} />
+      <Route path="/plant/:slug/details" component={PlantDetailInfo} />
       {/* Fallback to 404 */}
       <Route component={NotFound} />
     </Switch>

@@ -32,21 +32,9 @@ export const Iphone = (): JSX.Element => {
                     {plant.commonName}
                   </h2>
 
-                  {plant.isLink ? (
-                    <a
-                      className="[font-family:'Hanken_Grotesk',Helvetica] font-thin italic text-black text-base tracking-[0] leading-[normal]"
-                      href={plant.linkUrl}
-                      rel="noopener noreferrer"
-                      target="_blank"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      {plant.scientificName}
-                    </a>
-                  ) : (
-                    <p className="[font-family:'Hanken_Grotesk',Helvetica] font-thin italic text-black text-base tracking-[0] leading-[normal]">
-                      {plant.scientificName}
-                    </p>
-                  )}
+                  <p className="[font-family:'Hanken_Grotesk',Helvetica] font-thin italic text-black text-base tracking-[0] leading-[normal]">
+                    {plant.scientificName}
+                  </p>
 
                   <Badge className="w-fit h-[23px] bg-[#cec36a] hover:bg-[#cec36a] rounded-[5px] px-[15px] border-0">
                     <span className="[font-family:'Hanken_Grotesk',Helvetica] font-light text-white text-[13px] tracking-[0] leading-[normal]">
