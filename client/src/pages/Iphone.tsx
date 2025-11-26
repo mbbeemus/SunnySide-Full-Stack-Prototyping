@@ -11,7 +11,7 @@ export const Iphone = (): JSX.Element => {
         <h1 className="w-full [font-family:'Afacad',Helvetica] font-bold text-[#7a3628] text-[64px] text-center tracking-[0] leading-[50px]">
           Sunnyside Nature Tour
         </h1>
-        <p className="mt-[137px] mx-auto w-[330px] [font-family:'Hanken_Grotesk',Helvetica] font-extralight text-black text-2xl text-center tracking-[0] leading-[normal]">
+        <p className="mt-[30px] mx-auto w-[330px] [font-family:'Hanken_Grotesk',Helvetica] font-extralight text-black text-2xl text-center tracking-[0] leading-[normal]">
           Explore the beautiful nature on Sunnyside&apos;s Campus.
         </p>
       </header>
