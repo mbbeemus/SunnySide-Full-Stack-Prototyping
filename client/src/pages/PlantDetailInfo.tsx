@@ -132,7 +132,7 @@ export const PlantDetailInfo = (): JSX.Element => {
       <div className="absolute bg-white h-[683px] left-0 rounded-t-[25px] top-[189px] w-[393px]" />
 
       {/* Title */}
-      <h1 className="absolute [font-family:'Hanken_Grotesk',Helvetica] font-extrabold h-auto leading-normal left-[26px] text-[40px] text-[#7a3628] top-[227px] w-[336px] whitespace-pre-wrap z-10">
+      <h1 className="absolute [font-family:'Hanken_Grotesk',Helvetica] font-extrabold leading-normal left-[26px] text-[40px] text-[#7a3628] top-[227px] w-[336px] z-10" style={{ maxHeight: "120px", overflow: "hidden" }}>
         <span>{plant.commonName.toUpperCase()}- </span>
         <span className="italic">{plant.scientificName}</span>
       </h1>
@@ -155,7 +155,7 @@ export const PlantDetailInfo = (): JSX.Element => {
       </button>
 
       {/* Description text */}
-      <div className="absolute [font-family:'Hanken_Grotesk',Helvetica] font-light h-[408px] leading-normal left-[20px] text-[15px] text-black top-[358px] w-[354px] z-10 overflow-y-auto">
+      <div className="absolute [font-family:'Hanken_Grotesk',Helvetica] font-light leading-normal left-[20px] text-[15px] text-black top-[350px] w-[354px] z-10 overflow-y-auto" style={{ maxHeight: "380px" }}>
         {plant.description.split("\n\n").map((paragraph, index) => (
           <p key={index} className="mb-4">
             {paragraph}
