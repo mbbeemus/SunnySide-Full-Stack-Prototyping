@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { Link, useParams } from "wouter";
 import { getPlantBySlug } from "../../../shared/plantData";
 
@@ -5,6 +6,39 @@ export const PlantDetailInfo = (): JSX.Element => {
   const params = useParams();
   const slug = params.slug as string;
   const plant = getPlantBySlug(slug);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      window.speechSynthesis.cancel();
+    };
+  }, []);
+
+  const handleSpeak = () => {
+    if (!plant) return;
+
+    if (isSpeaking) {
+      window.speechSynthesis.cancel();
+      setIsSpeaking(false);
+      return;
+    }
+
+    const textToRead = `${plant.commonName}. ${plant.scientificName}. ${plant.description.replace(/\n\n/g, " ")}`;
+    const utterance = new SpeechSynthesisUtterance(textToRead);
+    utterance.rate = 0.9;
+    utterance.pitch = 1;
+    
+    utterance.onend = () => {
+      setIsSpeaking(false);
+    };
+    
+    utterance.onerror = () => {
+      setIsSpeaking(false);
+    };
+
+    window.speechSynthesis.speak(utterance);
+    setIsSpeaking(true);
+  };
 
   if (!plant) {
     return (
@@ -73,12 +107,20 @@ export const PlantDetailInfo = (): JSX.Element => {
       </h1>
 
       {/* Volume/Audio button */}
-      <button className="absolute left-[342px] top-[199px] size-[40px] z-10 cursor-pointer bg-transparent border-0">
-        <img
-          alt="Play audio"
-          className="block max-w-none size-full"
-          src="/figmaAssets/volume-icon.svg"
-        />
+      <button 
+        onClick={handleSpeak}
+        className={`absolute left-[342px] top-[199px] size-[40px] z-10 cursor-pointer bg-transparent border-0 transition-all ${isSpeaking ? "animate-pulse" : ""}`}
+        aria-label={isSpeaking ? "Stop reading" : "Read aloud"}
+      >
+        {isSpeaking ? (
+          <svg className="w-full h-full text-[#b16019]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 6h12v12H6z"/>
+          </svg>
+        ) : (
+          <svg className="w-full h-full text-[#1D1B20]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+          </svg>
+        )}
       </button>
 
       {/* Description text */}
