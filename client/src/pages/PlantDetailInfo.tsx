@@ -134,7 +134,7 @@ export const PlantDetailInfo = (): JSX.Element => {
       {/* Title */}
       <h1 className="absolute [font-family:'Hanken_Grotesk',Helvetica] font-extrabold leading-normal left-[26px] text-[40px] text-[#7a3628] top-[227px] w-[336px] z-10" style={{ maxHeight: "120px", overflow: "hidden" }}>
         <span>{plant.commonName.toUpperCase()}- </span>
-        <span className="italic text-[28px]">{plant.scientificName}</span>
+        <span className="italic">{plant.scientificName}</span>
       </h1>
 
       {/* Volume/Audio button */}

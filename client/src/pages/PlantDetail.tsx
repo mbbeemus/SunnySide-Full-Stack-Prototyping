@@ -58,7 +58,7 @@ export const PlantDetail = (): JSX.Element => {
       {/* Title */}
       <h1 className="absolute [font-family:'Hanken_Grotesk',Helvetica] font-extrabold leading-normal left-[18px] text-[40px] text-white top-[560px] w-[336px] z-10 drop-shadow-lg">
         <span>{plant.commonName.toUpperCase()}- </span>
-        <span className="italic">{plant.scientificName}</span>
+        <span className="italic text-[28px]">{plant.scientificName}</span>
       </h1>
 
       {/* Learn More Button */}
