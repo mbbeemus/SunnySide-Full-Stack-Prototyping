@@ -157,7 +157,7 @@ export const PlantDetailInfo = (): JSX.Element => {
 
       {/* Volume control panel - appears when audio is playing */}
       {isSpeaking && (
-        <div className="absolute left-[20px] right-[20px] top-[280px] z-10 bg-[#f5f5f5] border border-[#ddd] rounded-[20px] p-[25px]">
+        <div className="absolute left-[20px] right-[20px] top-[280px] z-10 bg-white border-2 border-[#b16019] rounded-[20px] p-[25px] shadow-lg">
           <h3 className="[font-family:'Hanken_Grotesk',Helvetica] font-semibold text-black text-[18px] mb-[20px] text-center">
             Volume Control
           </h3>
@@ -173,7 +173,7 @@ export const PlantDetailInfo = (): JSX.Element => {
               aria-label="Volume control"
             />
             <div className="text-center">
-              <span className="[font-family:'Hanken_Grotesk',Helvetica] font-normal text-[#7a3628] text-[32px]">
+              <span className="[font-family:'Hanken_Grotesk',Helvetica] font-normal text-[#7a3628] text-[40px] font-bold">
                 {Math.round(volume * 100)}%
               </span>
             </div>
