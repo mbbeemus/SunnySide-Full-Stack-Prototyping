@@ -165,7 +165,7 @@ export const PlantDetailInfo = (): JSX.Element => {
 
       {/* View More Button */}
       <Link href="/">
-        <button className="absolute bg-[#b16019] h-[46px] left-[53px] rounded-[30px] top-[700px] w-[272px] z-10 cursor-pointer hover:bg-[#9a5316] transition-colors">
+        <button className="absolute bg-[#b16019] h-[46px] left-[53px] rounded-[30px] top-[790px] w-[272px] z-10 cursor-pointer hover:bg-[#9a5316] transition-colors">
           <span className="[font-family:'Hanken_Grotesk',Helvetica] font-extralight text-[20px] text-white">
             View More Trees and Plants
           </span>
