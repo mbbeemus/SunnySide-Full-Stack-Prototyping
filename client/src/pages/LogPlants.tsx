@@ -82,14 +82,14 @@ export const LogPlants = (): JSX.Element => {
   };
 
   const handleSubmit = () => {
-    if (!image || !description.trim()) {
-      alert("Please add an image and description.");
+    if (!description.trim()) {
+      alert("Please add a description.");
       return;
     }
 
     const newLog: PlantLog = {
       id: Date.now().toString(),
-      image,
+      image: image || "",
       description: description.trim(),
       dateTime: new Date().toLocaleString(),
     };
@@ -269,11 +269,19 @@ export const LogPlants = (): JSX.Element => {
                 <div 
                   className="flex gap-[15px] p-[15px] bg-[#f9f9f9] rounded-[15px] cursor-pointer hover:bg-[#f0f0f0] transition-colors"
                 >
-                  <img 
-                    src={log.image} 
-                    alt="Plant" 
-                    className="w-[80px] h-[80px] object-cover rounded-[10px] flex-shrink-0"
-                  />
+                  {log.image ? (
+                    <img 
+                      src={log.image} 
+                      alt="Plant" 
+                      className="w-[80px] h-[80px] object-cover rounded-[10px] flex-shrink-0"
+                    />
+                  ) : (
+                    <div className="w-[80px] h-[80px] bg-[#e5e5e5] rounded-[10px] flex-shrink-0 flex items-center justify-center">
+                      <svg className="w-[30px] h-[30px] text-[#999]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                        <path d="M12 5v14M5 12h14" />
+                      </svg>
+                    </div>
+                  )}
                   <div className="flex-1 min-w-0">
                     <p className="[font-family:'Hanken_Grotesk',Helvetica] font-normal text-black text-[14px] mb-[8px] line-clamp-2">
                       {log.description}

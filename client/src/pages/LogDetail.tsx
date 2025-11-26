@@ -63,13 +63,15 @@ export const LogDetail = (): JSX.Element => {
       </p>
 
       {/* Full Image */}
-      <div className="mx-[20px] mb-[25px]">
-        <img
-          src={log.image}
-          alt="Plant"
-          className="w-full h-auto max-h-[400px] object-contain rounded-[15px] bg-[#f5f5f5]"
-        />
-      </div>
+      {log.image && (
+        <div className="mx-[20px] mb-[25px]">
+          <img
+            src={log.image}
+            alt="Plant"
+            className="w-full h-auto max-h-[400px] object-contain rounded-[15px] bg-[#f5f5f5]"
+          />
+        </div>
+      )}
 
       {/* Description */}
       <div className="mx-[20px] mb-[30px]">
