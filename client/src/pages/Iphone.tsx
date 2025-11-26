@@ -6,7 +6,7 @@ import { plants } from "../../../shared/plantData";
 
 export const Iphone = (): JSX.Element => {
   return (
-    <div className="bg-white overflow-hidden w-full min-w-[393px] min-h-[1059px] flex flex-col">
+    <div className="bg-white overflow-hidden w-full min-w-[393px] min-h-[1059px] flex flex-col relative pb-[100px]">
       <header className="pt-[71px] px-[13px] pb-8">
         <h1 className="w-full [font-family:'Afacad',Helvetica] font-bold text-[#7a3628] text-[64px] text-center tracking-[0] leading-[50px]">
           Sunnyside Nature Tour
@@ -51,6 +51,20 @@ export const Iphone = (): JSX.Element => {
           </React.Fragment>
         ))}
       </main>
+
+      {/* Bottom sticky buttons */}
+      <div className="fixed bottom-0 left-0 right-0 bg-white w-full min-w-[393px] px-[20px] py-[15px] flex gap-[15px]">
+        <button className="flex-1 bg-[#B16019] hover:bg-[#9a5316] transition-colors rounded-[15px] py-[12px] cursor-pointer border-0">
+          <span className="[font-family:'Hanken_Grotesk',Helvetica] font-light text-white text-[16px] tracking-[0]">
+            Scan QR Code
+          </span>
+        </button>
+        <button className="flex-1 bg-[#99AAB1] hover:bg-[#7a8a92] transition-colors rounded-[15px] py-[12px] cursor-pointer border-0">
+          <span className="[font-family:'Hanken_Grotesk',Helvetica] font-light text-white text-[16px] tracking-[0]">
+            Log Plants
+          </span>
+        </button>
+      </div>
     </div>
   );
 };
